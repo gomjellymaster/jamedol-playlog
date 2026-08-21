@@ -1,0 +1,63 @@
+.play-together {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2rem;
+}
+
+.pt-title {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.pt-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(42, 42, 42, 0.5);
+}
+
+.pt-row:last-child {
+  border-bottom: none;
+}
+
+.pt-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.pt-value {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: right;
+}
+
+.pt-value.highlight-accent {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-badge.cleared {
+  color: var(--accent);
+}
+
+.status-badge.in-progress, .status-badge.currently-playing {
+  color: var(--text);
+}
+
+.status-badge.dropped {
+  color: #ff5c5c;
+}

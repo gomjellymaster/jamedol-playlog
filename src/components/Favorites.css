@@ -1,0 +1,116 @@
+.our-favorites {
+  padding: var(--stack-lg) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.favorites-header {
+  margin-bottom: var(--stack-md);
+  text-align: left;
+}
+
+.favorites-subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+}
+
+.favorite-card-link {
+  display: block;
+}
+
+.favorite-card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.favorite-card:hover {
+  transform: translateY(-4px);
+}
+
+.favorite-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.favorite-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(40%) contrast(110%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.favorite-card:hover .favorite-img {
+  transform: scale(1.05);
+  filter: grayscale(0%) contrast(100%);
+}
+
+.favorite-heart-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(18, 20, 20, 0.9);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  z-index: 10;
+}
+
+.favorite-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(18,20,20,0) 60%, rgba(18,20,20,0.85) 100%);
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.favorite-card:hover .favorite-overlay {
+  opacity: 0.5;
+}
+
+.favorite-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-top: 1rem;
+  text-align: left;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.favorite-card:hover .favorite-title {
+  color: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .favorites-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .favorites-grid {
+    grid-template-columns: 1fr;
+    gap: var(--stack-md);
+  }
+}

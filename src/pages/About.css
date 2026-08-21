@@ -1,0 +1,194 @@
+.about-page {
+  padding-top: var(--stack-md);
+}
+
+.about-hero {
+  text-align: center;
+  padding: 4rem 0 var(--stack-lg);
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.about-subtitle {
+  color: var(--text-secondary);
+}
+
+.about-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-lg);
+}
+
+.about-section {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--stack-lg);
+}
+
+.about-section:last-child {
+  border-bottom: none;
+}
+
+/* Concept section */
+.concept-quote {
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  padding-left: 2rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.concept-paragraph {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 900px;
+  text-align: left;
+}
+
+.concept-paragraph strong {
+  color: var(--text);
+}
+
+/* Players section */
+.players-title {
+  margin-bottom: var(--stack-md);
+  text-align: left;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+}
+
+.player-profile-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s ease;
+}
+
+.player-profile-card:hover {
+  border-color: var(--accent);
+}
+
+.player-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.profile-tag {
+  background-color: var(--border);
+  color: var(--text-secondary);
+  padding: 0.3rem 0.6rem;
+  font-size: 10px;
+}
+
+.profile-alias {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.profile-desc {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* Setup section */
+.setup-title {
+  margin-bottom: var(--stack-md);
+  text-align: left;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+}
+
+.setup-item {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+  transition: border-color 0.3s ease;
+}
+
+.setup-item:hover {
+  border-color: var(--accent);
+}
+
+.setup-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(42, 42, 42, 0.5);
+  padding-bottom: 0.5rem;
+}
+
+.setup-val {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+@media (max-width: 1024px) {
+  .setup-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .concept-quote {
+    font-size: 22px;
+    padding-left: 1.25rem;
+  }
+  
+  .players-grid {
+    grid-template-columns: 1fr;
+    gap: var(--stack-md);
+  }
+  
+  .player-profile-card {
+    padding: 1.5rem;
+  }
+  
+  .setup-grid {
+    grid-template-columns: 1fr;
+    gap: var(--stack-sm);
+  }
+  
+  .setup-item {
+    padding: 1.25rem;
+  }
+}
