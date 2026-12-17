@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CalendarDays, ChevronDown, Plus, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, ChevronDown, Joystick, Plus } from 'lucide-react';
 import GameCard from '../components/GameCard';
 import { ensurePlaylist, currentMonth, monthDate, monthTitle } from '../lib/helpers';
 import { usePlaylog } from '../lib/PlaylogContext';
@@ -58,40 +58,41 @@ export default function Home() {
     const date = new Date(`${month}-01T12:00:00`); date.setMonth(date.getMonth() + delta);
     setMonth(`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`);
   };
+  const currentMonthName = new Date(`${month}-01T12:00:00`).toLocaleDateString('ko-KR', { month: 'long' });
 
   return <div className="home-page fade-in">
     <section className="playlist-hero page-wrap">
       <div className="playlist-intro">
-        <div className="eyebrow"><Sparkles size={14} /> A LITTLE SOMETHING TO LOOK FORWARD TO</div>
-        <p className="kicker">OUR MONTHLY CO-OP CORNER</p>
-        <h1>{monthTitle(month).replace(' PLAYLIST', '')}<br /><span>PLAYLIST</span></h1>
-        <p className="playlist-subtitle">Games we want to play this {new Date(`${month}-01T12:00:00`).toLocaleDateString('en-US', { month: 'long' })}.</p>
+        <div className="eyebrow"><Joystick size={15} /> 우리 자매의 게임 놀이터</div>
+        <p className="kicker">이번 달 함께할 게임</p>
+        <h1>{currentMonthName}<br /><span>플레이리스트</span></h1>
+        <p className="playlist-subtitle">이번 달 함께하거나 각자 즐기고 싶은 게임을 모았어요.</p>
         <div className="playlist-month-picker">
           <button className="icon-button" aria-label="이전 달" onClick={() => shiftMonth(-1)}><ArrowLeft size={18} /></button>
           <label><CalendarDays size={16} /><input aria-label="플레이리스트 월" type="month" value={month} onChange={(event) => event.target.value && setMonth(event.target.value)} /><ChevronDown size={14} /></label>
           <button className="icon-button" aria-label="다음 달" onClick={() => shiftMonth(1)}><ArrowRight size={18} /></button>
         </div>
-        {months.length > 1 && <div className="archive-months">보관된 달 <select aria-label="지난 플레이리스트" value={month} onChange={(event) => setMonth(event.target.value)}>{months.map((item) => <option key={item} value={item}>{new Date(`${item}-01T12:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</option>)}</select></div>}
+        {months.length > 1 && <div className="archive-months">보관된 달 <select aria-label="지난 플레이리스트" value={month} onChange={(event) => setMonth(event.target.value)}>{months.map((item) => <option key={item} value={item}>{new Date(`${item}-01T12:00:00`).toLocaleDateString('ko-KR', { month: 'long', year: 'numeric' })}</option>)}</select></div>}
       </div>
       <div className="playlist-art" aria-hidden="true">
-        <div className="sun-disc"></div><img src="/images/moss-the-forgotten-relic.jpg" alt=""/><img src="/images/split-fiction.jpg" alt=""/><div className="art-note">just<br />us &<br />our next<br />adventure</div>
+        <div className="sun-disc"></div><img src="/images/moss-the-forgotten-relic.jpg" alt=""/><img src="/images/split-fiction.jpg" alt=""/><div className="art-note">우리 둘의<br />다음 모험</div>
       </div>
     </section>
 
     <section className="page-wrap playlist-section">
-      <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-dot" /> MADE FOR THE TWO OF US</div><h2>{playlist?.title ?? monthTitle(month)}</h2><p>{playlist?.subtitle ?? `Games we want to play this ${month}.`}</p></div><span className="section-count">{String(playlistGames.length).padStart(2, '0')} GAMES</span></div>
+      <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-dot" /> 우리 둘이 고른 게임</div><h2>{monthTitle(month)}</h2><p>같이 하거나 각자 해보고 싶은 게임을 담았어요.</p></div><span className="section-count">{String(playlistGames.length).padStart(2, '0')}개 게임</span></div>
       {feedback && <div className="feedback success">{feedback}</div>}
       <div className="playlist-add-row"><select aria-label="플레이리스트에 넣을 게임" value={selectedGame} onChange={(event) => setSelectedGame(event.target.value)}><option value="">라이브러리에서 게임을 골라 담기</option>{availableGames.map((game) => <option key={game.id} value={game.id}>{game.title}</option>)}</select><button onClick={() => void addToPlaylist()} className="button button-soft" disabled={!selectedGame}><Plus size={16} /> 이 달에 담기</button><Link to="/add" className="text-link">새 게임 등록 <ArrowRight size={14} /></Link></div>
       {loadingPlaylist || loadingGames ? <div className="empty-state">이번 달 이야기를 모으고 있어요…</div> : playlistGames.length ? <div className="game-grid playlist-grid">{playlistGames.map((game) => <GameCard key={game.id} game={game} />)}</div> : <div className="empty-state playlist-empty"><span className="empty-illustration">✿</span><h3>이번 달의 모험을 골라볼까요?</h3><p>라이브러리에서 게임을 담거나 새 게임을 등록하면 월별 기록으로 보관돼요.</p><Link to="/add" className="button button-primary"><Plus size={16} /> 게임 추천하기</Link></div>}
     </section>
 
     <section className="page-wrap stats-section">
-      <div className="section-heading"><div><div className="eyebrow">A QUICK LITTLE CHECK-IN</div><h2>이번 달 플레이 현황</h2></div><span className="section-count">{new Date(`${month}-01T12:00:00`).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long' })}</span></div>
+      <div className="section-heading"><div><div className="eyebrow">이번 달 한눈에 보기</div><h2>이번 달 플레이 현황</h2></div><span className="section-count">{new Date(`${month}-01T12:00:00`).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long' })}</span></div>
       <div className="stats-cards"><div className="stat-card stat-highlight"><span>이번 달 추천</span><strong>{playlistGames.length}</strong><small>게임</small></div><div className="stat-card"><span>플레이 중</span><strong>{playingCount}</strong><small>게임</small></div><div className="stat-card"><span>이번 달 클리어</span><strong>{clearedCount}</strong><small>게임</small></div></div>
     </section>
 
     <section className="page-wrap recent-section">
-      <div className="section-heading"><div><div className="eyebrow">FRESH OFF THE SHELF</div><h2>최근 등록한 게임</h2><p>우리의 다음 플레이 후보를 살펴봐요.</p></div><Link to="/library" className="text-link">라이브러리 전체 보기 <ArrowRight size={15} /></Link></div>
+      <div className="section-heading"><div><div className="eyebrow">새로 들어온 게임</div><h2>최근 등록한 게임</h2><p>우리의 다음 플레이 후보를 살펴봐요.</p></div><Link to="/library" className="text-link">게임 서재 전체 보기 <ArrowRight size={15} /></Link></div>
       {games.length ? <div className="game-grid recent-grid">{games.slice(0, 4).map((game) => <GameCard key={game.id} game={game} compact />)}</div> : <div className="recent-empty"><span>처음으로 남길 게임을 기다리고 있어요</span><Link to="/add">게임 등록 <ArrowRight size={15} /></Link></div>}
     </section>
   </div>;

@@ -27,7 +27,7 @@ export default function AddGame() {
 
   return <div className="page-wrap page-narrow fade-in">
     <Link className="back-link" to="/library"><ChevronLeft size={17} /> 라이브러리</Link>
-    <div className="page-heading"><div className="eyebrow"><Sparkles size={14} /> A NEW STORY BEGINS</div><h1>게임을<br /><span>더해요</span></h1><p>함께하고 싶은 게임도, 이미 나눈 기억도 이곳에 담아두세요.</p></div>
+    <div className="page-heading"><div className="eyebrow"><Sparkles size={14} /> 새로운 이야기를 시작해요</div><h1>게임을<br /><span>더해요</span></h1><p>함께하고 싶은 게임도, 이미 나눈 기억도 이곳에 담아두세요.</p></div>
     {playlistError && <div className="feedback error">{playlistError}</div>}
     <section className="panel"><GameForm userId={profile.id} includePlaylist onSaved={(game, addToPlaylist, month) => void saved(game, addToPlaylist, month)} /></section>
   </div>;

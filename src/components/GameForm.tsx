@@ -34,8 +34,8 @@ export default function GameForm({ initial, initialCover, userId, onSaved, onCan
   return <form className="game-form" onSubmit={(event) => void submit(event)}>
     <div className="form-grid">
       <label className="field field-wide"><span>게임 제목 *</span><input required maxLength={100} value={values.title} onChange={(e) => setValues({ ...values, title: e.target.value })} placeholder="예: Spiritfarer" /></label>
-      <label className="field"><span>장르</span><input value={values.genre} onChange={(e) => setValues({ ...values, genre: e.target.value })} placeholder="Cozy adventure" /></label>
-      <label className="field"><span>플랫폼</span><input value={values.platform} onChange={(e) => setValues({ ...values, platform: e.target.value })} placeholder="Switch, PC…" /></label>
+      <label className="field"><span>장르</span><input value={values.genre} onChange={(e) => setValues({ ...values, genre: e.target.value })} placeholder="협동 퍼즐 어드벤처" /></label>
+      <label className="field"><span>플랫폼</span><input value={values.platform} onChange={(e) => setValues({ ...values, platform: e.target.value })} placeholder="닌텐도 스위치, PC…" /></label>
       <label className="field field-wide"><span>게임 소개</span><textarea rows={3} value={values.description} onChange={(e) => setValues({ ...values, description: e.target.value })} placeholder="어떤 게임인지 알려주세요." /></label>
       <label className="field field-wide"><span>추천 이유</span><textarea rows={2} value={values.recommendation_reason} onChange={(e) => setValues({ ...values, recommendation_reason: e.target.value })} placeholder="왜 같이 해보고 싶나요?" /></label>
       <label className="field"><span>추천한 사람</span><select value={values.recommended_by} onChange={(e) => setValues({ ...values, recommended_by: e.target.value as 'SUJIN' | 'SISTER' | 'BOTH' })}>{Object.entries(PLAYER_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>

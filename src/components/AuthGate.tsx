@@ -46,10 +46,10 @@ export default function AuthGate({ children }: { children: ReactNode }) {
 
   if (!isSupabaseConfigured) {
     return <main className="setup-screen"><section className="setup-card">
-      <div className="eyebrow">YOUR SHARED GAME SHELF</div>
-      <h1>JAMEDOL<br /><span>PLAYLOG</span></h1>
+      <div className="eyebrow">우리 자매의 게임 서재</div>
+      <h1>자매돌<br /><span>플레이로그</span></h1>
       <p>두 자매만의 게임 서재를 준비하고 있어요.</p>
-      <div className="setup-note"><strong>공유 저장소 연결이 필요해요</strong><br />Supabase 프로젝트를 연결하면 게임, 이미지, 댓글, 리뷰가 두 분의 기기에서 함께 보여요. 프로젝트 URL과 publishable key를 연결한 뒤 로그인해 주세요.</div>
+      <div className="setup-note"><strong>공유 저장소 연결이 필요해요</strong><br />Supabase 프로젝트를 연결하면 게임, 이미지, 댓글, 리뷰가 두 분의 기기에서 함께 보여요. 프로젝트 주소와 공개 키를 연결한 뒤 로그인해 주세요.</div>
       <code>VITE_SUPABASE_URL<br />VITE_SUPABASE_PUBLISHABLE_KEY</code>
     </section></main>;
   }
@@ -62,15 +62,15 @@ export default function AuthGate({ children }: { children: ReactNode }) {
 
   if (session && !profile) {
     return <main className="setup-screen"><section className="setup-card">
-      <div className="eyebrow">INVITE ONLY</div><h1>아직 초대되지<br />않았어요</h1>
-      <p>이 이메일은 JAMEDOL PLAYLOG의 두 멤버 목록에 등록되어 있지 않아요. 초대한 이메일 주소로 로그인해 주세요.</p>
+      <div className="eyebrow">초대 멤버 전용</div><h1>아직 초대되지<br />않았어요</h1>
+      <p>이 이메일은 자매돌 플레이로그의 멤버 목록에 등록되어 있지 않아요. 초대한 이메일 주소로 로그인해 주세요.</p>
       <button className="button button-light" onClick={() => void supabase?.auth.signOut()}>다른 계정으로 로그인</button>
     </section></main>;
   }
 
   return <main className="setup-screen"><section className="setup-card login-card">
-    <div className="eyebrow">TWO SISTERS · ONE LITTLE LIBRARY</div>
-    <h1>JAMEDOL<br /><span>PLAYLOG</span></h1>
+    <div className="eyebrow">두 자매의 작은 게임 서재</div>
+    <h1>자매돌<br /><span>플레이로그</span></h1>
     <p>우리만의 게임 이야기, 여기서 이어가요.</p>
     <form onSubmit={sendLink} className="login-form">
       <label htmlFor="login-email">이메일 주소</label>

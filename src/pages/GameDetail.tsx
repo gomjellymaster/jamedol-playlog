@@ -179,11 +179,11 @@ export default function GameDetail() {
       </div>
     </section>
 
-    {sessions.length > 0 && <section className="history-strip"><div className="eyebrow"><CalendarDays size={14} /> PLAYED TOGETHER</div><div className="session-list">{sessions.map((session) => <div className="session-chip" key={session.id}><strong>{session.duration}</strong><span>{session.platform} · {session.players}</span><small>{session.started_on ? formatDate(session.started_on) : ''}{session.finished_on ? ` — ${formatDate(session.finished_on)}` : ''}</small></div>)}</div></section>}
+    {sessions.length > 0 && <section className="history-strip"><div className="eyebrow"><CalendarDays size={14} /> 함께 플레이한 기록</div><div className="session-list">{sessions.map((session) => <div className="session-chip" key={session.id}><strong>{session.duration}</strong><span>{session.platform} · {session.players}</span><small>{session.started_on ? formatDate(session.started_on) : ''}{session.finished_on ? ` — ${formatDate(session.finished_on)}` : ''}</small></div>)}</div></section>}
     <section className="moments-strip">
       <div className="section-heading moments-heading">
-        <div><div className="eyebrow"><Sparkles size={14} /> LITTLE MOMENTS WE KEPT</div><h2>우리의 순간</h2><p>같이 웃었던 장면을 사진과 함께 모아요.</p></div>
-        <div className="moment-heading-actions"><span className="section-count">{moments.length} MEMORIES</span><button className="button button-soft moment-add-button" onClick={() => setShowMomentForm((visible) => !visible)}><Heart size={15} /> 순간 추가</button></div>
+        <div><div className="eyebrow"><Sparkles size={14} /> 소중하게 간직할 순간</div><h2>우리의 순간</h2><p>같이 웃었던 장면을 사진과 함께 모아요.</p></div>
+        <div className="moment-heading-actions"><span className="section-count">기억 {moments.length}개</span><button className="button button-soft moment-add-button" onClick={() => setShowMomentForm((visible) => !visible)}><Heart size={15} /> 순간 추가</button></div>
       </div>
       {showMomentForm && <form className="moment-composer" onSubmit={(event) => void saveMoment(event)}>
         <label className="moment-photo-pick"><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => setMomentFile(event.target.files?.[0] ?? null)} /><Camera size={21} /><strong>{momentFile?.name ?? '사진 고르기'}</strong><span>사진은 선택 사항이에요 · 8MB 이하</span></label>
@@ -198,7 +198,7 @@ export default function GameDetail() {
     </section>
 
     <section className="discussion-section">
-      <div className="section-heading"><div><div className="eyebrow"><MessageCircle size={14} /> JUST BETWEEN US</div><h2>이 게임 이야기</h2><p>이 페이지에만 남는 댓글과 답글이에요.</p></div><span className="section-count">{comments.length} NOTES</span></div>
+      <div className="section-heading"><div><div className="eyebrow"><MessageCircle size={14} /> 우리끼리 나누는 이야기</div><h2>이 게임 이야기</h2><p>이 페이지에만 남는 댓글과 답글이에요.</p></div><span className="section-count">댓글 {comments.length}개</span></div>
       <div className="discussion-layout">
         <div className="comment-column">
           <form className="comment-composer" onSubmit={(event) => void postComment(event)}>
@@ -215,7 +215,7 @@ export default function GameDetail() {
           </article>) : <div className="empty-state small-empty"><MessageCircle size={24} /><p>아직 나눈 이야기가 없어요. 첫 말을 남겨볼까요?</p></div>}</div>
         </div>
         <aside className="review-column">
-          <div className="review-form-card"><div className="eyebrow"><Star size={14} /> YOUR OWN REVIEW</div><h3>{review ? '내 감상 수정하기' : '플레이 후 감상 남기기'}</h3><form onSubmit={(event) => void saveReview(event)}>
+          <div className="review-form-card"><div className="eyebrow"><Star size={14} /> 나만의 게임 감상</div><h3>{review ? '내 감상 수정하기' : '플레이 후 감상 남기기'}</h3><form onSubmit={(event) => void saveReview(event)}>
             <label className="field"><span>별점</span><div className="rating-picker">{[1,2,3,4,5].map((rating) => <button type="button" key={rating} aria-label={`${rating}점`} className={rating <= reviewRating ? 'rated' : ''} onClick={() => setReviewRating(rating)}><Star size={22} fill={rating <= reviewRating ? 'currentColor' : 'none'} /></button>)}<strong>{reviewRating}.0</strong></div></label>
             <label className="field"><span>한 줄 평</span><input maxLength={120} value={reviewOneLine} onChange={(event) => setReviewOneLine(event.target.value)} placeholder="한 문장으로 남겨보면…" /></label>
             <label className="field"><span>조금 더 긴 감상</span><textarea rows={4} value={reviewBody} onChange={(event) => setReviewBody(event.target.value)} placeholder="기억하고 싶은 장면, 같이 웃었던 순간…" /></label>
@@ -227,6 +227,6 @@ export default function GameDetail() {
       {message && <div className="feedback success">{message}</div>}{error && <div className="feedback error">{error}</div>}
     </section>
 
-    {editingGame && <div className="modal-scrim" role="presentation" onClick={() => setEditingGame(false)}><section className="edit-modal panel" role="dialog" aria-modal="true" aria-label="게임 정보 수정" onClick={(event) => event.stopPropagation()}><div className="modal-title"><div><div className="eyebrow">KEEP THE SHELF TIDY</div><h2>게임 정보 수정</h2></div><button className="icon-button" onClick={() => setEditingGame(false)}><X size={18} /></button></div><GameForm initial={activeGame as GameValues} initialCover={activeGame.cover_url} userId={user.id} onSaved={savedGame} onCancel={() => setEditingGame(false)} /></section></div>}
+    {editingGame && <div className="modal-scrim" role="presentation" onClick={() => setEditingGame(false)}><section className="edit-modal panel" role="dialog" aria-modal="true" aria-label="게임 정보 수정" onClick={(event) => event.stopPropagation()}><div className="modal-title"><div><div className="eyebrow">게임 서가를 정리해요</div><h2>게임 정보 수정</h2></div><button className="icon-button" onClick={() => setEditingGame(false)}><X size={18} /></button></div><GameForm initial={activeGame as GameValues} initialCover={activeGame.cover_url} userId={user.id} onSaved={savedGame} onCancel={() => setEditingGame(false)} /></section></div>}
   </div>;
 }

@@ -6,8 +6,8 @@ export const currentMonth = () => {
 };
 
 export const monthDate = (month: string) => `${month}-01`;
-export const monthLabel = (month: string, locale = 'en-US') => new Date(`${month}-01T12:00:00`).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
-export const monthTitle = (month: string) => `${new Date(`${month}-01T12:00:00`).toLocaleDateString('en-US', { month: 'long' }).toUpperCase()} PLAYLIST`;
+export const monthLabel = (month: string, locale = 'ko-KR') => new Date(`${month}-01T12:00:00`).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+export const monthTitle = (month: string) => `${new Date(`${month}-01T12:00:00`).toLocaleDateString('ko-KR', { month: 'long' })} 플레이리스트`;
 export const formatDate = (date: string) => new Date(date).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
 
 const seedCover: Record<string, string> = {
@@ -28,7 +28,7 @@ export async function ensurePlaylist(month: string, userId: string) {
   const { error: insertError } = await supabase.from('monthly_playlists').upsert({
     month: normalizedMonth,
     title: monthTitle(month),
-    subtitle: `Games we want to play this ${new Date(`${month}-01T12:00:00`).toLocaleDateString('en-US', { month: 'long' })}.`,
+    subtitle: `이번 달 함께하거나 각자 즐기고 싶은 게임을 모았어요.`,
     created_by: userId,
   }, { onConflict: 'month', ignoreDuplicates: true });
   if (insertError) throw insertError;
