@@ -63,14 +63,17 @@ img { display: block; max-width: 100%; }
 .site-footer { min-height: 90px; padding: 20px var(--margin-page); display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; letter-spacing: .08em; }
 .site-footer span:last-child { display: inline-flex; align-items: center; gap: 8px; letter-spacing: 0; font-size: 12px; }
 .mobile-nav { display: none; }
-.joystick-controller { width: 150px; height: 111px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; }
-.joystick-rim { width: 86px; height: 86px; display: grid; place-items: center; border: 1px solid #e8ccd4; border-radius: 50%; background: linear-gradient(145deg,#fff,#f3e3e8); box-shadow: 0 7px 12px #9664771c,inset 0 2px 4px #ffffff; }
-.joystick-well { position: relative; width: 65px; height: 65px; display: grid; place-items: center; border: 2px solid #ddc1cb; border-radius: 50%; background: radial-gradient(circle at 50% 45%,#eadbe0,#d8c4cc); box-shadow: inset 0 4px 9px #a987971e; }
-.joystick-stem { position: absolute; width: 17px; height: 38px; bottom: 24px; border: 1px solid #c28c9c; border-radius: 8px; background: linear-gradient(90deg,#dfa2b0,#f4c7ce 48%,#c98294); box-shadow: 0 2px 3px #78535c35; transform-origin: bottom center; pointer-events: none; transition: transform .08s ease-out; }
-.joystick-knob { position: relative; z-index: 1; width: 39px; height: 39px; padding: 0; display: grid; place-items: center; border: 1px solid #c5778c; border-radius: 50%; color: #fff9fa; background: radial-gradient(circle at 35% 28%,#f2b8c3,#d87e94 62%,#be657d); box-shadow: 0 4px 0 #a95169,0 6px 8px #7245523b; cursor: grab; touch-action: none; user-select: none; transition: transform .08s ease-out; }
-.joystick-knob:active { cursor: grabbing; box-shadow: 0 2px 0 #a95169,0 4px 6px #7245523b; }
-.joystick-help { color: #967b83; font: 10px var(--font-body); white-space: nowrap; }
-.desktop-joystick { grid-column: 2; grid-row: 2; justify-self: center; }
+.joystick-controller { position: fixed; z-index: 35; right: 26px; bottom: 24px; width: 184px; height: 204px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; filter: drop-shadow(0 10px 13px #79576322); }
+.joystick-rim { position: relative; width: 154px; height: 134px; padding-top: 4px; display: flex; justify-content: center; border: 2px solid #d9c7ca; border-radius: 18px 18px 15px 15px; background: linear-gradient(145deg,#fffefa,#e6dfe0 58%,#d0c6c9); box-shadow: inset 0 3px 5px #fff,inset 0 -8px 12px #b7a8ad; }
+.joystick-rim::before,.joystick-rim::after { content: ''; position: absolute; top: 12px; width: 8px; height: 8px; border: 1px solid #a89a9c; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,#92888b); box-shadow: 0 0 0 2px #f7f1ef; }
+.joystick-rim::before { left: 12px; }.joystick-rim::after { right: 12px; }
+.joystick-well { position: relative; width: 92px; height: 82px; margin-top: 30px; display: grid; place-items: center; border: 2px solid #3c3437; border-radius: 45% 45% 35% 35%; background: linear-gradient(145deg,#5c4c50,#211d1f 70%); box-shadow: 0 5px 0 #a89a9b,inset 0 3px 6px #ffffff25; }
+.joystick-stem { position: absolute; z-index: 1; width: 18px; height: 57px; bottom: 29px; border: 1px solid #9f727b; border-radius: 9px 9px 5px 5px; background: linear-gradient(90deg,#b77d89,#f1c0c5 46%,#a86476); box-shadow: 0 1px 4px #35262980; pointer-events: none; transition: transform .08s ease-out; }
+.joystick-knob { position: relative; z-index: 2; width: 49px; height: 53px; margin-top: -19px; padding: 0; border: 1px solid #a9445a; border-radius: 42% 42% 34% 34%; background: linear-gradient(105deg,#a92f46 2%,#e95467 35%,#cc344e 72%,#9b243d); box-shadow: 0 5px 0 #791e30,0 8px 10px #39202765,inset 0 4px 5px #ffffff75; cursor: grab; touch-action: none; user-select: none; transition: transform .08s ease-out; }
+.joystick-highlight { position: absolute; top: 8px; left: 9px; width: 17px; height: 7px; border-radius: 50%; background: #fff9e9d9; box-shadow: 0 2px 4px #ffffff55; }
+.joystick-knob:active { cursor: grabbing; box-shadow: 0 2px 0 #791e30,0 4px 6px #39202765,inset 0 4px 5px #ffffff75; }
+.joystick-help { position: absolute; top: 0; padding: 5px 10px; border: 1px solid #efdbe0; border-radius: 999px; color: #8a6670; background: #fffdf0ed; font: 10px var(--font-body); white-space: nowrap; }
+.floating-joystick { will-change: transform; }
 
 /* A softer, rounder visual language across the shared game shelf. */
 .brand-mark,.site-footer,.nav-item,.mobile-nav-item,.eyebrow,.button,.page-heading h1,.playlist-intro h1,.section-heading h2,.stat-card strong,.moment-empty > span,.review-form-card h3,.reviews-list h3,.modal-title h2 { font-family: var(--font-display); font-weight: 700; }
@@ -355,9 +358,8 @@ img { display: block; max-width: 100%; }
   .site-footer span:last-child { font-size: 10px; }
   .mobile-nav { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom)); min-height: 61px; display: grid; grid-template-columns: repeat(4,1fr); padding: 6px; border: 1px solid #e7dfd2; border-radius: 19px; background: #fffdf2f2; box-shadow: 0 9px 35px #40362924; backdrop-filter: blur(16px); }
   .desktop-joystick { display: none; }
-  .main-content { padding-bottom: 194px; }
-  .mobile-nav { grid-template-rows: 53px 111px; min-height: 170px; padding: 5px 7px 8px; row-gap: 0; }
-  .mobile-joystick { grid-column: 1/-1; justify-self: center; width: 150px; height: 111px; }
+  .main-content { padding-bottom: 76px; }
+  .joystick-controller { right: 12px; bottom: 90px; transform: scale(.82); transform-origin: bottom right; }
   .mobile-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 13px; color: #9b9487; font-size: 8px; font-weight: 700; letter-spacing: .04em; }
   .mobile-nav-item.active { color: #a76445; background: #f5e8dc; }
   .playlist-hero { min-height: unset; padding-top: 38px; padding-bottom: 25px; grid-template-columns: 1fr; gap: 8px; }
