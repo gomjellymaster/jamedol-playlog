@@ -78,6 +78,6 @@ export default function AuthGate({ children }: { children: ReactNode }) {
       <button className="button button-primary" type="submit" disabled={sending}>{sending ? '보내는 중…' : '로그인 링크 받기'}</button>
     </form>
     {notice && <div className="feedback success">{notice}</div>}{error && <div className="feedback error">{error}</div>}
-    <div className="login-footnote">수진과 언니만 사용할 수 있는 초대형 서재예요.</div>
+    <div className="login-footnote">한 번 인증하면 이 브라우저에 로그인 상태가 저장돼요. 로그아웃하거나 브라우저 데이터를 지우기 전까지는 다시 인증할 필요가 없어요.</div>
   </section></main>;
 }

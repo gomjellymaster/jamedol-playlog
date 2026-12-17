@@ -4,7 +4,15 @@ const url = import.meta.env.VITE_SUPABASE_URL;
 const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export const isSupabaseConfigured = Boolean(url && publishableKey);
-export const supabase = isSupabaseConfigured ? createClient(url, publishableKey) : null;
+export const supabase = isSupabaseConfigured ? createClient(url, publishableKey, {
+  auth: {
+    // Keep the Supabase session across reloads and browser restarts on this device.
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true,
+    ...(typeof window !== 'undefined' ? { storage: window.localStorage } : {}),
+  },
+}) : null;
 
 export type PlayerName = 'SUJIN' | 'SISTER' | 'BOTH';
 export type GameStatus = 'WANT_TO_PLAY' | 'PLANNED' | 'PLAYING' | 'CLEARED' | 'DROPPED';
