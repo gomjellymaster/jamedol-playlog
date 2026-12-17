@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
 
 :root {
-  font-family: 'Gowun Dodum', sans-serif;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg);
   font-synthesis: none;
@@ -18,8 +18,8 @@
   --accent-soft: #fbe5e8;
   --olive: #82977c;
   --lavender: #f0e9fa;
-  --font-display: 'Jua', sans-serif;
-  --font-body: 'Gowun Dodum', sans-serif;
+  --font-display: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --margin-page: clamp(22px, 6vw, 92px);
 }
 
