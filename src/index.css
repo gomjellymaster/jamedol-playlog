@@ -2,22 +2,22 @@
 
 :root {
   font-family: 'DM Sans', 'Hanken Grotesk', sans-serif;
-  color: #38352f;
-  background: #faf8f2;
+  color: var(--ink);
+  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --bg: #faf8f2;
-  --surface: #fffdf8;
-  --surface-soft: #f2eee4;
-  --surface-warm: #f7efe5;
-  --ink: #38352f;
-  --muted: #878174;
-  --border: #e8e1d5;
-  --accent: #c87954;
-  --accent-soft: #f3e2d6;
-  --olive: #76866b;
-  --lavender: #ebe6f0;
+  --bg: #fff9f6;
+  --surface: #fffefd;
+  --surface-soft: #fff0e9;
+  --surface-warm: #fff3e5;
+  --ink: #40343a;
+  --muted: #8d7d82;
+  --border: #f0dfdf;
+  --accent: #d77d8d;
+  --accent-soft: #fbe5e8;
+  --olive: #82977c;
+  --lavender: #f0e9fa;
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'DM Sans', sans-serif;
   --margin-page: clamp(22px, 6vw, 92px);
@@ -205,12 +205,28 @@ img { display: block; max-width: 100%; }
 .session-chip strong { color: #6e7f62; font: 600 18px var(--font-display); }
 .session-chip span { color: var(--muted); font-size: 10px; }
 .session-chip small { color: #aaa394; font-size: 9px; }
-.moment-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
-.moment-card { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.moments-strip { margin: 6px 0 16px; padding: 24px; border: 1px solid #f1e4e8; border-radius: 25px; background: linear-gradient(135deg,#fff5f2,#fff9ed 58%,#f8f3ff); }
+.moments-heading { margin-bottom: 18px; }
+.moment-heading-actions { display: flex; align-items: center; gap: 10px; }
+.moment-add-button { border-radius: 999px; }
+.moment-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.moment-card { overflow: hidden; border: 1px solid #f1e4e8; border-radius: 21px; background: #fffefd; box-shadow: 0 7px 22px #9266780b; }
 .moment-card img { width: 100%; aspect-ratio: 1.5/1; object-fit: cover; }
+.moment-image-placeholder { aspect-ratio: 1.5/1; display: grid; place-items: center; background: linear-gradient(135deg,#ffe9ed,#f2eafa); color: #cf8294; }
 .moment-card > div { padding: 12px 14px 14px; }
+.moment-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.moment-meta span { padding: 4px 9px; border-radius: 999px; background: #fff0e9; color: #a56f7f; font-size: 9px; }
 .moment-card time { color: #aaa394; font-size: 9px; }
 .moment-card p { margin: 6px 0 0; color: #686257; font-size: 11px; line-height: 1.55; }
+.moment-composer { margin: 0 0 17px; padding: 17px; display: grid; grid-template-columns: minmax(180px,.7fr) 1.3fr; gap: 17px; border: 1px solid #efdce3; border-radius: 22px; background: #fffdfd; }
+.moment-photo-pick { min-height: 170px; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px dashed #e3bfc9; border-radius: 18px; background: #fff5f5; color: #bd7689; text-align: center; cursor: pointer; }
+.moment-photo-pick input { display: none; }
+.moment-photo-pick strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.moment-photo-pick span { color: var(--muted); font-size: 10px; }
+.moment-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+.moment-fields .field-wide { grid-column: 1/-1; }
+.moment-empty { min-height: 120px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px dashed #e7ccd3; border-radius: 20px; background: #fffdfcaa; color: #a98791; font-size: 12px; }
+.moment-empty > span { color: var(--accent); font: 600 28px var(--font-display); }
 .discussion-section { padding: 37px 0 30px; border-top: 1px solid var(--border); }
 .discussion-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: start; }
 .comment-column,.review-column { min-width: 0; }
@@ -372,6 +388,13 @@ img { display: block; max-width: 100%; }
   .detail-actions .button { min-height: 36px; padding: 0 11px; font-size: 10px; }
   .discussion-layout { gap: 20px; }
   .moment-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .moments-strip { padding: 16px 13px; border-radius: 20px; }
+  .moment-heading-actions { flex-direction: column; align-items: flex-end; gap: 7px; }
+  .moment-add-button { min-height: 35px; padding: 0 11px; font-size: 10px; }
+  .moment-composer { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+  .moment-photo-pick { min-height: 110px; }
+  .moment-fields { gap: 9px; }
+  .moment-empty { padding: 15px; text-align: center; }
   .moment-card > div { padding: 10px; }
   .review-column { display: block; }
   .reviews-list { margin-top: 21px; }

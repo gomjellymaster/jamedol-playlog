@@ -89,7 +89,8 @@ export interface GameMoment {
   screenshot_path: string;
   played_on: string | null;
   caption: string;
-  player_tag: string;
+  player_tag: PlayerName;
+  screenshot_url?: string | null;
 }
 
 export const STATUS_LABELS: Record<GameStatus, string> = {

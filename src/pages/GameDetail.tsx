@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, MessageCircle, Pencil, Send, Star, Trash2, X } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Camera, Heart, MessageCircle, Pencil, Send, Sparkles, Star, Trash2, X } from 'lucide-react';
 import GameForm, { type GameValues } from '../components/GameForm';
 import { usePlaylog } from '../lib/PlaylogContext';
 import { formatDate } from '../lib/helpers';
@@ -19,6 +19,12 @@ export default function GameDetail() {
   const [replyTo, setReplyTo] = useState<string | null>(null);
   const [editingComment, setEditingComment] = useState<string | null>(null);
   const [editingGame, setEditingGame] = useState(false);
+  const [showMomentForm, setShowMomentForm] = useState(false);
+  const [momentCaption, setMomentCaption] = useState('');
+  const [momentDate, setMomentDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [momentTag, setMomentTag] = useState<'SUJIN' | 'SISTER' | 'BOTH'>(profile.player_key);
+  const [momentFile, setMomentFile] = useState<File | null>(null);
+  const [savingMoment, setSavingMoment] = useState(false);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewOneLine, setReviewOneLine] = useState('');
   const [reviewBody, setReviewBody] = useState('');
@@ -42,7 +48,16 @@ export default function GameDetail() {
     setComments(((commentsResult.data ?? []) as GameComment[]).map((comment) => ({ ...comment, author: members.find((member) => member.id === comment.author_id) })));
     setReviews(((reviewsResult.data ?? []) as GameReview[]).map((review) => ({ ...review, author: review.author_id ? members.find((member) => member.id === review.author_id) ?? null : null })));
     setSessions((sessionsResult.data ?? []) as PlaySession[]);
-    setMoments((momentsResult.data ?? []) as GameMoment[]);
+    const savedMoments = (momentsResult.data ?? []) as GameMoment[];
+    const resolvedMoments = await Promise.all(savedMoments.map(async (moment) => {
+      if (!moment.screenshot_path) return { ...moment, screenshot_url: null };
+      if (moment.screenshot_path.startsWith('/') || moment.screenshot_path.startsWith('http')) {
+        return { ...moment, screenshot_url: moment.screenshot_path };
+      }
+      const { data } = await supabase!.storage.from('game-covers').createSignedUrl(moment.screenshot_path, 60 * 60);
+      return { ...moment, screenshot_url: data?.signedUrl ?? null };
+    }));
+    setMoments(resolvedMoments);
   }, [id]);
 
   useEffect(() => { void loadDiscussion(); }, [loadDiscussion]);
@@ -51,6 +66,7 @@ export default function GameDetail() {
     const channel = supabase.channel(`game-talk-${id}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'game_comments', filter: `game_id=eq.${id}` }, () => void loadDiscussion())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'game_reviews', filter: `game_id=eq.${id}` }, () => void loadDiscussion())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'game_moments', filter: `game_id=eq.${id}` }, () => void loadDiscussion())
       .subscribe();
     return () => { void supabase?.removeChannel(channel); };
   }, [id, loadDiscussion]);
@@ -84,6 +100,57 @@ export default function GameDetail() {
     setSavingReview(false);
   }
 
+  async function saveMoment(event: FormEvent) {
+    event.preventDefault();
+    if (!supabase || !momentCaption.trim()) return;
+    setSavingMoment(true);
+    setError('');
+    let screenshotPath = '';
+
+    if (momentFile) {
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+      if (!allowedTypes.includes(momentFile.type)) {
+        setError('JPG, PNG, WEBP 또는 AVIF 사진을 선택해 주세요.');
+        setSavingMoment(false);
+        return;
+      }
+      if (momentFile.size > 8 * 1024 * 1024) {
+        setError('사진은 8MB 이하로 올려 주세요.');
+        setSavingMoment(false);
+        return;
+      }
+      const extension = momentFile.type === 'image/jpeg' ? 'jpg' : momentFile.type.split('/')[1];
+      screenshotPath = `moments/${activeGame.id}/${crypto.randomUUID()}.${extension}`;
+      const { error: uploadError } = await supabase.storage.from('game-covers').upload(screenshotPath, momentFile, { contentType: momentFile.type, upsert: false });
+      if (uploadError) {
+        setError(friendlyError(uploadError.message));
+        setSavingMoment(false);
+        return;
+      }
+    }
+
+    const { error: insertError } = await supabase.from('game_moments').insert({
+      id: crypto.randomUUID(),
+      game_id: activeGame.id,
+      screenshot_path: screenshotPath,
+      played_on: momentDate || null,
+      caption: momentCaption.trim(),
+      player_tag: momentTag,
+    });
+    if (insertError) {
+      if (screenshotPath) await supabase.storage.from('game-covers').remove([screenshotPath]);
+      setError(friendlyError(insertError.message));
+    } else {
+      setMomentCaption('');
+      setMomentFile(null);
+      setMomentDate(new Date().toISOString().slice(0, 10));
+      setShowMomentForm(false);
+      setMessage('우리의 순간을 서재에 담았어요.');
+      await loadDiscussion();
+    }
+    setSavingMoment(false);
+  }
+
   async function deleteGame() {
     if (!supabase || !window.confirm(`${activeGame.title}과 이 게임의 댓글·리뷰를 삭제할까요?`)) return;
     const { error: deleteError } = await supabase.from('games').delete().eq('id', activeGame.id);
@@ -113,7 +180,22 @@ export default function GameDetail() {
     </section>
 
     {sessions.length > 0 && <section className="history-strip"><div className="eyebrow"><CalendarDays size={14} /> PLAYED TOGETHER</div><div className="session-list">{sessions.map((session) => <div className="session-chip" key={session.id}><strong>{session.duration}</strong><span>{session.platform} · {session.players}</span><small>{session.started_on ? formatDate(session.started_on) : ''}{session.finished_on ? ` — ${formatDate(session.finished_on)}` : ''}</small></div>)}</div></section>}
-    {moments.length > 0 && <section className="moments-strip"><div className="section-heading"><div><div className="eyebrow">LITTLE MOMENTS WE KEPT</div><h2>우리의 순간</h2></div><span className="section-count">{moments.length} MEMORIES</span></div><div className="moment-grid">{moments.map((moment) => <article className="moment-card" key={moment.id}><img src={moment.screenshot_path} alt="" loading="lazy" /><div><time>{moment.played_on ? formatDate(moment.played_on) : ''}</time><p>{moment.caption}</p></div></article>)}</div></section>}
+    <section className="moments-strip">
+      <div className="section-heading moments-heading">
+        <div><div className="eyebrow"><Sparkles size={14} /> LITTLE MOMENTS WE KEPT</div><h2>우리의 순간</h2><p>같이 웃었던 장면을 사진과 함께 모아요.</p></div>
+        <div className="moment-heading-actions"><span className="section-count">{moments.length} MEMORIES</span><button className="button button-soft moment-add-button" onClick={() => setShowMomentForm((visible) => !visible)}><Heart size={15} /> 순간 추가</button></div>
+      </div>
+      {showMomentForm && <form className="moment-composer" onSubmit={(event) => void saveMoment(event)}>
+        <label className="moment-photo-pick"><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => setMomentFile(event.target.files?.[0] ?? null)} /><Camera size={21} /><strong>{momentFile?.name ?? '사진 고르기'}</strong><span>사진은 선택 사항이에요 · 8MB 이하</span></label>
+        <div className="moment-fields">
+          <label className="field"><span>언제였나요?</span><input type="date" value={momentDate} onChange={(event) => setMomentDate(event.target.value)} /></label>
+          <label className="field"><span>누구의 순간인가요?</span><select value={momentTag} onChange={(event) => setMomentTag(event.target.value as 'SUJIN' | 'SISTER' | 'BOTH')}><option value="SUJIN">수진</option><option value="SISTER">언니</option><option value="BOTH">둘이 함께</option></select></label>
+          <label className="field field-wide"><span>기억하고 싶은 장면</span><textarea required maxLength={500} rows={3} value={momentCaption} onChange={(event) => setMomentCaption(event.target.value)} placeholder="그때 무슨 일이 있었는지 적어 주세요… 💛" /></label>
+          <div className="form-actions field-wide"><button className="button button-soft" type="button" onClick={() => setShowMomentForm(false)}>취소</button><button className="button button-primary" disabled={savingMoment || !momentCaption.trim()}>{savingMoment ? '담는 중…' : '순간 저장하기'}</button></div>
+        </div>
+      </form>}
+      {moments.length ? <div className="moment-grid">{moments.map((moment) => <article className="moment-card" key={moment.id}>{moment.screenshot_url ? <img src={moment.screenshot_url} alt="우리의 게임 순간" loading="lazy" /> : <div className="moment-image-placeholder"><Heart size={25} /></div>}<div><div className="moment-meta"><time>{moment.played_on ? formatDate(moment.played_on) : '날짜 미정'}</time><span>{PLAYER_LABELS[moment.player_tag]}</span></div><p>{moment.caption}</p></div></article>)}</div> : <div className="moment-empty"><span>♡</span><p>아직 모아 둔 순간이 없어요. 첫 추억을 남겨볼까요?</p></div>}
+    </section>
 
     <section className="discussion-section">
       <div className="section-heading"><div><div className="eyebrow"><MessageCircle size={14} /> JUST BETWEEN US</div><h2>이 게임 이야기</h2><p>이 페이지에만 남는 댓글과 답글이에요.</p></div><span className="section-count">{comments.length} NOTES</span></div>
