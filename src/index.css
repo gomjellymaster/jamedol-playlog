@@ -63,10 +63,13 @@ img { display: block; max-width: 100%; }
 .site-footer { min-height: 90px; padding: 20px var(--margin-page); display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; letter-spacing: .08em; }
 .site-footer span:last-child { display: inline-flex; align-items: center; gap: 8px; letter-spacing: 0; font-size: 12px; }
 .mobile-nav { display: none; }
-.joystick-controller { width: 118px; height: 34px; padding: 3px; display: grid; grid-template-columns: repeat(5,1fr); align-items: center; justify-items: center; border: 1px solid #efd9dc; border-radius: 999px; background: #fffdfdcc; box-shadow: 0 4px 12px #9d69720d; }
-.joystick-controller button { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; color: #a77983; background: transparent; transition: .18s; }
-.joystick-controller button:hover,.joystick-controller button:focus-visible { color: #fff; background: var(--accent); outline: none; }
-.joystick-knob { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid #efdde3; border-radius: 50%; color: var(--accent); background: #fff0f1; box-shadow: inset 0 -2px 0 #eddae0; }
+.joystick-controller { width: 150px; height: 111px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; }
+.joystick-rim { width: 86px; height: 86px; display: grid; place-items: center; border: 1px solid #e8ccd4; border-radius: 50%; background: linear-gradient(145deg,#fff,#f3e3e8); box-shadow: 0 7px 12px #9664771c,inset 0 2px 4px #ffffff; }
+.joystick-well { position: relative; width: 65px; height: 65px; display: grid; place-items: center; border: 2px solid #ddc1cb; border-radius: 50%; background: radial-gradient(circle at 50% 45%,#eadbe0,#d8c4cc); box-shadow: inset 0 4px 9px #a987971e; }
+.joystick-stem { position: absolute; width: 17px; height: 38px; bottom: 24px; border: 1px solid #c28c9c; border-radius: 8px; background: linear-gradient(90deg,#dfa2b0,#f4c7ce 48%,#c98294); box-shadow: 0 2px 3px #78535c35; transform-origin: bottom center; pointer-events: none; transition: transform .08s ease-out; }
+.joystick-knob { position: relative; z-index: 1; width: 39px; height: 39px; padding: 0; display: grid; place-items: center; border: 1px solid #c5778c; border-radius: 50%; color: #fff9fa; background: radial-gradient(circle at 35% 28%,#f2b8c3,#d87e94 62%,#be657d); box-shadow: 0 4px 0 #a95169,0 6px 8px #7245523b; cursor: grab; touch-action: none; user-select: none; transition: transform .08s ease-out; }
+.joystick-knob:active { cursor: grabbing; box-shadow: 0 2px 0 #a95169,0 4px 6px #7245523b; }
+.joystick-help { color: #967b83; font: 10px var(--font-body); white-space: nowrap; }
 .desktop-joystick { grid-column: 2; grid-row: 2; justify-self: center; }
 
 /* A softer, rounder visual language across the shared game shelf. */
@@ -352,8 +355,9 @@ img { display: block; max-width: 100%; }
   .site-footer span:last-child { font-size: 10px; }
   .mobile-nav { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom)); min-height: 61px; display: grid; grid-template-columns: repeat(4,1fr); padding: 6px; border: 1px solid #e7dfd2; border-radius: 19px; background: #fffdf2f2; box-shadow: 0 9px 35px #40362924; backdrop-filter: blur(16px); }
   .desktop-joystick { display: none; }
-  .mobile-nav { grid-template-rows: 53px 36px; min-height: 103px; }
-  .mobile-joystick { grid-column: 1/-1; justify-self: center; width: 132px; }
+  .main-content { padding-bottom: 194px; }
+  .mobile-nav { grid-template-rows: 53px 111px; min-height: 170px; padding: 5px 7px 8px; row-gap: 0; }
+  .mobile-joystick { grid-column: 1/-1; justify-self: center; width: 150px; height: 111px; }
   .mobile-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 13px; color: #9b9487; font-size: 8px; font-weight: 700; letter-spacing: .04em; }
   .mobile-nav-item.active { color: #a76445; background: #f5e8dc; }
   .playlist-hero { min-height: unset; padding-top: 38px; padding-bottom: 25px; grid-template-columns: 1fr; gap: 8px; }

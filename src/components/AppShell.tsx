@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, CalendarHeart, House, Joystick, LogOut, Plus, Stars } from 'lucide-react';
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { BookOpen, CalendarHeart, House, Joystick, LogOut, Plus, Stars } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { usePlaylog } from '../lib/PlaylogContext';
 
@@ -15,6 +16,8 @@ export default function AppShell() {
   const navigate = useNavigate();
   const location = useLocation();
   const isDetail = location.pathname.startsWith('/games/');
+  const movedRef = useRef(false);
+  const [stickOffset, setStickOffset] = useState({ x: 0, y: 0 });
   const currentIndex = Math.max(0, navItems.findIndex(({ to }) => to === location.pathname || (to === '/library' && isDetail)));
 
   function moveMenu(step: number) {
@@ -23,12 +26,29 @@ export default function AppShell() {
   }
 
   function JoystickMenu({ className = '' }: { className?: string }) {
-    return <div className={`joystick-controller ${className}`} role="group" aria-label="조이스틱으로 메뉴 이동">
-      <button type="button" aria-label="이전 메뉴" title="이전 메뉴" onClick={() => moveMenu(-1)}><ArrowLeft size={14} /></button>
-      <button type="button" aria-label="홈 메뉴" title="홈으로" onClick={() => navigate('/')}><ArrowUp size={14} /></button>
-      <span className="joystick-knob" aria-hidden="true"><Joystick size={20} /></span>
-      <button type="button" aria-label="다음 메뉴" title="다음 메뉴" onClick={() => moveMenu(1)}><ArrowRight size={14} /></button>
-      <button type="button" aria-label="게임 추가 메뉴" title="게임 추가" onClick={() => navigate('/add')}><ArrowDown size={14} /></button>
+    function startStick(event: ReactPointerEvent<HTMLButtonElement>) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      movedRef.current = false;
+      setStickOffset({ x: 0, y: 0 });
+    }
+    function moveStick(event: ReactPointerEvent<HTMLButtonElement>) {
+      if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+      const box = event.currentTarget.getBoundingClientRect();
+      const x = Math.max(-28, Math.min(28, event.clientX - (box.left + box.width / 2)));
+      const y = Math.max(-28, Math.min(28, event.clientY - (box.top + box.height / 2)));
+      setStickOffset({ x, y });
+      if (movedRef.current) return;
+      if (Math.abs(x) > 22 && Math.abs(x) > Math.abs(y)) { moveMenu(x < 0 ? -1 : 1); movedRef.current = true; }
+      else if (Math.abs(y) > 22 && Math.abs(y) > Math.abs(x)) { window.scrollBy({ top: y * 4, behavior: 'smooth' }); movedRef.current = true; }
+    }
+    function endStick() { setStickOffset({ x: 0, y: 0 }); }
+    return <div className={`joystick-controller ${className}`} role="group" aria-label="조이스틱을 좌우로 움직여 메뉴를 이동하고 위아래로 움직여 페이지를 스크롤하세요">
+      <div className="joystick-rim"><div className="joystick-well"><div className="joystick-stem" style={{ transform: `translate(${stickOffset.x * .35}px, ${stickOffset.y * .25}px)` }} />
+        <button type="button" className="joystick-knob" style={{ transform: `translate(${stickOffset.x}px, ${stickOffset.y}px)` }} aria-label="조이스틱 조작" onPointerDown={startStick} onPointerMove={moveStick} onPointerUp={endStick} onPointerCancel={endStick} onLostPointerCapture={endStick}>
+          <Joystick size={29} strokeWidth={2.3} />
+        </button>
+      </div></div>
+      <span className="joystick-help">좌우: 메뉴 · 위아래: 스크롤</span>
     </div>;
   }
 
