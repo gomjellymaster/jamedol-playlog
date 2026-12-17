@@ -1,133 +1,27 @@
-import { useState } from 'react';
-import { gamesData } from '../data/games';
+import { useMemo, useState } from 'react';
+import { Search, SlidersHorizontal } from 'lucide-react';
 import GameCard from '../components/GameCard';
-import './Games.css';
+import { usePlaylog } from '../lib/PlaylogContext';
+import { PLAYER_LABELS, STATUS_LABELS, type GameStatus } from '../lib/supabase';
 
-type FilterType = 'ALL' | 'COMPLETED' | 'FAVORITES' | 'CURRENTLY PLAYING';
-type SortType = 'RECENT' | 'TITLE' | 'RATING' | 'PLAYTIME';
+const statuses: Array<GameStatus | 'ALL'> = ['ALL', 'PLAYING', 'PLANNED', 'CLEARED', 'DROPPED', 'WANT_TO_PLAY'];
 
 export default function Games() {
-  const [filter, setFilter] = useState<FilterType>('ALL');
-  const [sortBy, setSortBy] = useState<SortType>('RECENT');
-  const [visibleCount, setVisibleCount] = useState(8); // Pagination: load 8 initially, click to load more
+  const { games, loadingGames, error } = usePlaylog();
+  const [status, setStatus] = useState<GameStatus | 'ALL'>('ALL');
+  const [recommender, setRecommender] = useState('ALL');
+  const [search, setSearch] = useState('');
+  const filtered = useMemo(() => games.filter((game) => (status === 'ALL' || game.status === status)
+    && (recommender === 'ALL' || game.recommended_by === recommender)
+    && `${game.title} ${game.genre} ${game.platform}`.toLowerCase().includes(search.toLowerCase())), [games, status, recommender, search]);
 
-  // Helper to parse playtime (e.g., "12h 43m", "185h 30m") to minutes for sorting
-  const parsePlaytime = (playtimeStr: string): number => {
-    let totalMinutes = 0;
-    const hoursMatch = playtimeStr.match(/(\d+)h/);
-    const minsMatch = playtimeStr.match(/(\d+)m/);
-    if (hoursMatch) totalMinutes += parseInt(hoursMatch[1]) * 60;
-    if (minsMatch) totalMinutes += parseInt(minsMatch[1]);
-    return totalMinutes;
-  };
-
-  // Filter Logic
-  const filteredGames = gamesData.filter((game) => {
-    switch (filter) {
-      case 'COMPLETED':
-        return game.status === 'CLEARED';
-      case 'FAVORITES':
-        return game.isFavorite;
-      case 'CURRENTLY PLAYING':
-        return game.status === 'CURRENTLY PLAYING' || game.status === 'IN PROGRESS';
-      case 'ALL':
-      default:
-        return true;
-    }
-  });
-
-  // Sort Logic
-  const sortedGames = [...filteredGames].sort((a, b) => {
-    switch (sortBy) {
-      case 'TITLE':
-        return a.title.localeCompare(b.title);
-      case 'RATING': {
-        const avgA = (a.sujinReview.rating + a.sisterReview.rating) / 2;
-        const avgB = (b.sujinReview.rating + b.sisterReview.rating) / 2;
-        return avgB - avgA;
-      }
-      case 'PLAYTIME': {
-        const timeA = parsePlaytime(a.playTogether.playtime);
-        const timeB = parsePlaytime(b.playTogether.playtime);
-        return timeB - timeA;
-      }
-      case 'RECENT':
-      default: {
-        const dateA = new Date(a.lastPlayed.replace(/\./g, '-')).getTime();
-        const dateB = new Date(b.lastPlayed.replace(/\./g, '-')).getTime();
-        return dateB - dateA;
-      }
-    }
-  });
-
-  const displayedGames = sortedGames.slice(0, visibleCount);
-
-  return (
-    <div className="page-wrapper games-page fade-in">
-      <div className="games-hero">
-        <h1 className="display-lg games-title">GAMES ARCHIVE</h1>
-        <p className="section-title games-subtitle">EVERY WORLD WE'VE EXPLORED TOGETHER.</p>
-      </div>
-
-      {/* Filter and Sort Controls */}
-      <div className="controls-bar">
-        <div className="filter-tabs">
-          {(['ALL', 'COMPLETED', 'FAVORITES', 'CURRENTLY PLAYING'] as FilterType[]).map((tab) => (
-            <button
-              key={tab}
-              className={`filter-tab meta-label ${filter === tab ? 'active' : ''}`}
-              onClick={() => {
-                setFilter(tab);
-                setVisibleCount(8); // Reset pagination on filter change
-              }}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        <div className="sort-wrapper">
-          <label htmlFor="sort-select" className="meta-label sort-label">SORT BY:</label>
-          <select
-            id="sort-select"
-            className="sort-select"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as SortType)}
-          >
-            <option value="RECENT">RECENT</option>
-            <option value="TITLE">TITLE</option>
-            <option value="RATING">RATING</option>
-            <option value="PLAYTIME">PLAYTIME</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Games Grid */}
-      {displayedGames.length > 0 ? (
-        <div className="games-grid">
-          {displayedGames.map((game) => (
-            <div key={game.id} className="game-grid-item">
-              <GameCard game={game} aspectRatio="poster" />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="no-results">
-          <p className="body-lg">아카이브에 필터링에 맞는 게임이 없습니다.</p>
-        </div>
-      )}
-
-      {/* Load More Button */}
-      {visibleCount < sortedGames.length && (
-        <div className="load-more-container">
-          <button 
-            className="btn btn-primary btn-load-more"
-            onClick={() => setVisibleCount(prev => prev + 4)}
-          >
-            LOAD MORE LOGS
-          </button>
-        </div>
-      )}
-    </div>
-  );
+  return <div className="page-wrap fade-in">
+    <div className="page-heading library-heading"><div className="eyebrow"><SlidersHorizontal size={14} /> OUR SHARED SHELF</div><h1>GAME<br /><span>LIBRARY</span></h1><p>함께하고 싶은 이야기부터, 이미 끝까지 함께한 세계까지.</p></div>
+    <section className="library-controls">
+      <div className="filter-tabs" aria-label="플레이 상태 필터">{statuses.map((item) => <button key={item} className={`filter-chip${status === item ? ' selected' : ''}`} onClick={() => setStatus(item)}>{item === 'ALL' ? '전체' : STATUS_LABELS[item]}</button>)}</div>
+      <div className="search-row"><label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="게임, 장르, 플랫폼 검색" /></label><select aria-label="추천자 필터" value={recommender} onChange={(event) => setRecommender(event.target.value)}><option value="ALL">모든 추천자</option>{Object.entries(PLAYER_LABELS).map(([key, label]) => <option value={key} key={key}>{label}의 추천</option>)}</select><span className="results-count">{filtered.length} GAMES</span></div>
+    </section>
+    {error && <div className="feedback error">데이터를 불러오지 못했어요. {error}</div>}
+    {loadingGames ? <div className="empty-state">게임 서가를 정리하고 있어요…</div> : filtered.length ? <div className="game-grid">{filtered.map((game) => <GameCard key={game.id} game={game} />)}</div> : <div className="empty-state"><span>♡</span><h2>아직 이 서가에는 게임이 없어요</h2><p>함께 해보고 싶은 게임을 먼저 올려볼까요?</p></div>}
+  </div>;
 }

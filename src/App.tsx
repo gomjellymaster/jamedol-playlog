@@ -1,38 +1,30 @@
-import { useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import Header from './components/Header';
-import Footer from './components/Footer';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import AuthGate from './components/AuthGate';
+import AppShell from './components/AppShell';
 import Home from './pages/Home';
 import Games from './pages/Games';
 import GameDetail from './pages/GameDetail';
-import About from './pages/About';
+import AddGame from './pages/AddGame';
+import MyRecord from './pages/MyRecord';
 import './App.css';
-
-// Scroll to top helper when transitioning between routes
-function ScrollToTop() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
-  return null;
-}
 
 function App() {
   return (
     <Router>
-      <ScrollToTop />
-      <div className="app-container">
-        <Header />
+      <AuthGate>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/games" element={<Games />} />
-          <Route path="/games/:id" element={<GameDetail />} />
-          <Route path="/about" element={<About />} />
+          <Route element={<AppShell />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/library" element={<Games />} />
+            <Route path="/games" element={<Navigate to="/library" replace />} />
+            <Route path="/games/:id" element={<GameDetail />} />
+            <Route path="/records" element={<MyRecord />} />
+            <Route path="/add" element={<AddGame />} />
+            <Route path="/about" element={<Navigate to="/records" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
         </Routes>
-        <Footer />
-      </div>
+      </AuthGate>
     </Router>
   );
 }
