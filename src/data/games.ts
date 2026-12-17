@@ -43,7 +43,7 @@ export const gamesData: Game[] = [
     title: 'LITTLE NIGHTMARES II',
     subtitle: 'DISTORTED REALITY',
     genre: 'PUZZLE-ADVENTURE',
-    coverImage: 'https://i.namu.wiki/i/HxYdzwU5pBrP8elm3ImMC8nv4Qxv4iZwG-1jy4PgSkNr9NDS7cnNeJ1kB_noPncpPTAVgoJatLIvjsALIGmZqV4nw1y2jE-KbJ5xoLTbUMHaeQjlzZ6yJXBtKxvvbTd_BEe_TXMXK1AQ04KDA3XgRQ.webp',
+    coverImage: '/images/little-nightmares-2.jpg',
     vibe: 'A terrifying, beautiful journey of two children through a distorted world.',
     isFavorite: true,
     status: 'CLEARED',
@@ -69,14 +69,14 @@ export const gamesData: Game[] = [
     moments: [
       {
         id: 'ln2-m1',
-        screenshotUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop',
+        screenshotUrl: '/images/moment-tv.jpg',
         date: '2026.08.12',
         caption: 'Tv맨 피해 좁은 환풍구로 들어갔는데, 언니가 날 밀어버림.',
         playerTag: 'SISTER'
       },
       {
         id: 'ln2-m2',
-        screenshotUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop',
+        screenshotUrl: '/images/moment-night.jpg',
         date: '2026.08.15',
         caption: '드디어 탈출 성공! 엔딩 크레딧 올라갈 때 둘 다 말문 막힘.',
         playerTag: 'BOTH'
@@ -88,7 +88,7 @@ export const gamesData: Game[] = [
     title: 'LITTLE NIGHTMARES I',
     subtitle: 'THE MAW',
     genre: 'PUZZLE-ADVENTURE',
-    coverImage: 'https://i.namu.wiki/i/DwC_UL6En7cNK0DfNTf63aU0HB7i-8Wkf81MgfnKiKdbGaupIA9497qE5W8iZjxVVcrlRqKmBwZtuuhO8mjsMeRVjwMQYFudQtrszKfmU0mthgvgSJTW9SC1gqy1FaenAA-4j1_ljFpFYfP0nsQvig.webp',
+    coverImage: '/images/little-nightmares-1.jpg',
     vibe: 'A terrifying, beautiful journey of two children through a distorted world.',
     isFavorite: true,
     status: 'CLEARED',
@@ -114,14 +114,14 @@ export const gamesData: Game[] = [
     moments: [
       {
         id: 'ln2-m1',
-        screenshotUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop',
+        screenshotUrl: '/images/moment-tv.jpg',
         date: '2026.08.12',
         caption: '숨바꼭질 하다가 진짜 심장 멈추는 줄 알았음.',
         playerTag: 'SISTER'
       },
       {
         id: 'ln2-m2',
-        screenshotUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop',
+        screenshotUrl: '/images/moment-night.jpg',
         date: '2026.08.15',
         caption: '드디어 탈출 성공! 엔딩 크레딧 올라갈 때 둘 다 말문 막힘.',
         playerTag: 'BOTH'
@@ -133,7 +133,7 @@ export const gamesData: Game[] = [
     title: 'REANIMAL',
     subtitle: 'DISTORTED ECHOES OF BEASTS',
     genre: 'DARK CO-OP ADVENTURE',
-    coverImage: 'https://i.namu.wiki/i/8Z4CI1gCgDXvjOvLZmptBMl25pRhWjkTHd-0WW23xwkZmt5iwp_r8qeTjDA30i2gVbxMID8tp01f2hehJ2vKtmalzjYYgo00FotNHFm1b6nbBcYTV8Ej1QETaMa946f8JHOy1euUsDuNaZHJeiEPXQ.webp',
+    coverImage: '/images/reanimal.jpg',
     vibe: 'A terrifying, beautiful journey of two children through a twisted zoo of grotesque creatures.',
     isFavorite: true,
     status: 'CLEARED',
@@ -159,7 +159,7 @@ export const gamesData: Game[] = [
     moments: [
       {
         id: 'ac-m1',
-        screenshotUrl: 'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=800&auto=format&fit=crop',
+        screenshotUrl: '/images/moment-stars.jpg',
         date: '2026.04.15',
         caption: '별똥별 떨어질 때 소원 빌기! 둘 다 같은 포즈로 서 있음.',
         playerTag: 'BOTH'
@@ -172,7 +172,7 @@ export const gamesData: Game[] = [
     title: 'LIMBO',
     subtitle: 'TWISTED REALITY',
     genre: 'PUZZLE-PLATFORMER ',
-    coverImage: 'https://upload.wikimedia.org/wikipedia/ko/c/cc/Limbo_Box_Art.jpg?utm_source=ko.wikipedia.org&utm_campaign=index&utm_content=original',
+    coverImage: '/images/limbo.jpg',
     vibe: 'A monochromatic, minimalist world filled with danger.',
     isFavorite: false,
     status: 'CURRENTLY PLAYING',
@@ -198,7 +198,7 @@ export const gamesData: Game[] = [
     moments: [
       {
         id: 'oc2-m1',
-        screenshotUrl: 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?q=80&w=800&auto=format&fit=crop',
+        screenshotUrl: '/images/moment-kitchen.jpg',
         date: '2026.06.25',
         caption: '불난 주방에서 끝까지 썰기만 하던 내 모습.',
         playerTag: 'SISTER'
@@ -210,7 +210,7 @@ export const gamesData: Game[] = [
     title: 'INSIDE',
     subtitle: 'TWISTED REALITY',
     genre: 'PUZZLE-PLATFORMER ',
-    coverImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTko8SY_6YbxZ4jBdcLGGKt1zQ8K6AmE-__BnQT-Lt3lUMNQo4fqhJo6Oo&s=10',
+    coverImage: '/images/inside.jpg',
     vibe: 'A monochromatic, minimalist world filled with danger.',
     isFavorite: true,
     status: 'CLEARED',
@@ -236,7 +236,7 @@ export const gamesData: Game[] = [
     moments: [
       {
         id: 'oc2-m1',
-        screenshotUrl: 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?q=80&w=800&auto=format&fit=crop',
+        screenshotUrl: '/images/moment-kitchen.jpg',
         date: '2026.07.28',
         caption: '둘이서 6시간 동안 멍 때리다가 간신히 한 구간 클리어함.',
         playerTag: 'SISTER'
